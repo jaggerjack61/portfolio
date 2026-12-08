@@ -127,6 +127,7 @@ export const coreStack = [
 ]
 
 export const awards = [
+  { title: 'EconetAI Hackerthon · First Place', year: '2026' },
   { title: 'Presidential Innovation Award', year: '2023' },
   { title: 'ZESA Risk Awards · Innovation in ICT', year: '2024' },
   { title: 'HIT Book Prize · Best Capstone Design', year: '2023' },
