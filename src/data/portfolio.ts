@@ -166,18 +166,29 @@ export const certifications = [
   },
 ]
 
-export const experiences = [
+export type Experience = {
+  role: string
+  company: string
+  period: string
+  description: string[]
+  current?: boolean
+  logo?: string
+}
+
+export const experiences: Experience[] = [
   {
     role: 'AI Engineer',
     company: 'Econet Wireless',
     period: 'Jul 2026 - Present',
     description: ['Designing and delivering AI-powered systems for Econet Wireless.'],
     current: true,
+    logo: 'images/companies/econet-wireless.png',
   },
   {
     role: 'Senior Software Engineer',
     company: 'ZETDC (Zimbabwe Electricity Transmission and Distribution Company)',
     period: '2024 - Jun 2026',
+    logo: 'images/companies/zetdc.png',
     description: [
       'Converted Excel-based electricity trading and risk management into a production-grade web application.',
       'Designed backend services and REST APIs for data validation, reporting, and auditability.',
@@ -188,6 +199,7 @@ export const experiences = [
     role: 'Software Developer',
     company: 'LADS Africa',
     period: '2021 - 2023',
+    logo: 'images/companies/lads-africa.png',
     description: [
       'Developed and maintained modules for a cloud-based ERP system used by multiple City and Rural District Councils.',
       'Built a Laravel-based POS analytics dashboard on AWS for real-time sales and cash-flow monitoring.',

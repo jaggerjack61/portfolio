@@ -26,6 +26,14 @@ import { experiences } from '@/data/portfolio'
               {{ experience.period }}
             </p>
             <div>
+              <img
+                v-if="experience.logo"
+                :src="experience.logo"
+                :alt="`${experience.company} logo`"
+                class="company-logo"
+                loading="lazy"
+                decoding="async"
+              >
               <h3>
                 {{ experience.role }}
                 <span
