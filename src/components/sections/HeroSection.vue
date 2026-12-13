@@ -6,8 +6,8 @@ const facts = [
   ['company', 'Econet Wireless'],
   ['based', 'Harare, UTC+2'],
   ['building since', '2017'],
-  ['projects', String(projects.length)],
-  ['certifications', String(certifications.length)],
+  ['projects', `${projects.length}+`],
+  ['certifications', `${certifications.length}+`],
 ]
 </script>
 

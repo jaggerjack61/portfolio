@@ -180,7 +180,11 @@ export const experiences: Experience[] = [
     role: 'AI Engineer',
     company: 'Econet Wireless',
     period: 'Jul 2026 - Present',
-    description: ['Designing and delivering AI-powered systems for Econet Wireless.'],
+    description: [
+      'Building Yamurai, a conversational voice agent that answers and resolves customer queries on live phone calls through the IVR channel, reducing reliance on human call-centre agents for routine enquiries.',
+      'Designed the retrieval-augmented generation (RAG) pipeline — ingesting, chunking, and embedding product, tariff, and support knowledge — so the agent grounds every answer in approved company content.',
+      'Integrated and orchestrated large language models for real-time spoken dialogue, balancing response quality against the tight latency budget of a live call.',
+    ],
     current: true,
     logo: 'images/companies/econet-wireless.png',
   },
