@@ -81,12 +81,36 @@ import { awards, certifications, coreStack, focusAreas, profileImage } from '@/d
                 :key="cert.title"
               >
                 <img
+                  v-if="cert.badge"
                   :src="cert.badge"
-                  :alt="`${cert.title} badge`"
+                  :alt="cert.badgeAlt ?? `${cert.title} badge`"
                   loading="lazy"
                   decoding="async"
                 >
-                <span>{{ cert.title }}</span><span class="meta">{{ cert.issuer }}</span>
+                <span
+                  v-else
+                  class="cert-badge-empty"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle
+                      cx="12"
+                      cy="9"
+                      r="5.5"
+                    />
+                    <path d="M8.5 13.3 7 21l5-2.6 5 2.6-1.5-7.7" />
+                  </svg>
+                </span>
+                <span class="cert-name">{{ cert.title }}<template v-if="cert.issued"><br><span class="sub">Issued {{ cert.issued }}<template v-if="cert.expires"> · Expires {{ cert.expires }}</template></span></template></span><span class="meta">{{ cert.issuer }}</span>
               </li>
             </ul>
           </div>

@@ -409,8 +409,38 @@ h2 {
   max-height: 100%;
 }
 
+/* Stand-in panel for a project with no screenshot. */
+.shot-empty {
+  display: grid;
+  place-items: center;
+  color: var(--ink-mute);
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.shot-featured .shot-empty {
+  aspect-ratio: 16 / 10;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
 .project {
   position: relative;
+}
+
+.project-note {
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* Secondary links sit above the title link that stretches over the card. */
+.project-related {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+  font-size: 0.875rem;
 }
 
 .project:hover .shot {
@@ -639,7 +669,8 @@ h2 {
   padding-block: 9px;
 }
 
-.certs img {
+.certs img,
+.cert-badge-empty {
   width: 52px;
   height: 40px;
   flex: none;
@@ -650,7 +681,14 @@ h2 {
   object-fit: contain;
 }
 
-.certs img + span {
+/* Shown when a credential has no badge image. */
+.cert-badge-empty {
+  display: grid;
+  place-items: center;
+  color: var(--ink-mute);
+}
+
+.certs .cert-name {
   flex: 1;
   overflow-wrap: anywhere;
 }

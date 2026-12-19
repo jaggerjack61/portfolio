@@ -17,8 +17,8 @@ const [featured, ...rest] = orderedProjects
         <div>
           <h2>Products, tools, and systems I've shipped.</h2>
           <p class="lede">
-            AI agents, developer tools, and platforms built for real-world use. Each one links to its
-            source on GitHub.
+            AI agents, developer tools, and platforms built for real-world use. Public projects link to
+            their source on GitHub.
           </p>
         </div>
       </div>
@@ -26,10 +26,18 @@ const [featured, ...rest] = orderedProjects
       <article class="project featured">
         <div class="shot shot-featured">
           <img
+            v-if="featured.imageSrc"
             :src="featured.imageSrc"
-            :alt="featured.imageAlt"
+            :alt="featured.imageAlt ?? ''"
             decoding="async"
           >
+          <div
+            v-else
+            class="shot-empty"
+            aria-hidden="true"
+          >
+            <span>{{ featured.title }}</span>
+          </div>
         </div>
         <div class="project-body">
           <p class="label">
@@ -37,13 +45,17 @@ const [featured, ...rest] = orderedProjects
           </p>
           <h3>
             <a
+              v-if="featured.link"
               :href="featured.link"
               target="_blank"
               rel="noopener noreferrer"
             >{{ featured.title }} <span aria-hidden="true">↗</span></a>
+            <template v-else>
+              {{ featured.title }}
+            </template>
           </h3>
           <p class="deck">
-            A small framework. A capable AI agent.
+            Around 6 MB. No runtime dependency.
           </p>
           <p class="project-desc">
             {{ featured.desc }}
@@ -56,6 +68,24 @@ const [featured, ...rest] = orderedProjects
               {{ technology }}
             </li>
           </ul>
+          <p
+            v-if="featured.linkNote"
+            class="project-note"
+          >
+            {{ featured.linkNote }}
+          </p>
+          <p
+            v-for="related in featured.relatedLinks"
+            :key="related.href"
+            class="project-related"
+          >
+            <a
+              :href="related.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+            >{{ related.label }} <span aria-hidden="true">↗</span></a>
+          </p>
         </div>
       </article>
 
@@ -68,11 +98,17 @@ const [featured, ...rest] = orderedProjects
           <div class="shot shot-card">
             <div>
               <img
+                v-if="project.imageSrc"
                 :src="project.imageSrc"
-                :alt="project.imageAlt"
+                :alt="project.imageAlt ?? ''"
                 loading="lazy"
                 decoding="async"
               >
+              <span
+                v-else
+                class="shot-empty"
+                aria-hidden="true"
+              >{{ project.title }}</span>
             </div>
           </div>
           <div class="project-body">
@@ -81,10 +117,14 @@ const [featured, ...rest] = orderedProjects
             </p>
             <h3>
               <a
+                v-if="project.link"
                 :href="project.link"
                 target="_blank"
                 rel="noopener noreferrer"
               >{{ project.title }} <span aria-hidden="true">↗</span></a>
+              <template v-else>
+                {{ project.title }}
+              </template>
             </h3>
             <p class="project-desc">
               {{ project.desc }}
@@ -97,6 +137,24 @@ const [featured, ...rest] = orderedProjects
                 {{ technology }}
               </li>
             </ul>
+            <p
+              v-if="project.linkNote"
+              class="project-note"
+            >
+              {{ project.linkNote }}
+            </p>
+            <p
+              v-for="related in project.relatedLinks"
+              :key="related.href"
+              class="project-related"
+            >
+              <a
+                :href="related.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >{{ related.label }} <span aria-hidden="true">↗</span></a>
+            </p>
           </div>
         </article>
       </div>

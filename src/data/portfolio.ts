@@ -1,10 +1,21 @@
+export type ProjectLink = {
+  label: string
+  href: string
+}
+
 export type Project = {
   title: string
   desc: string
   tech: string[]
-  link: string
-  imageSrc: string
-  imageAlt: string
+  /** Public source link. Leave out when the code is not public. */
+  link?: string
+  /** Shown instead of a link when there is no public source, e.g. 'Private repository'. */
+  linkNote?: string
+  /** Secondary links, such as an earlier version of the project. */
+  relatedLinks?: ProjectLink[]
+  /** Screenshot path. Leave out when there is none; the card shows a plain panel instead. */
+  imageSrc?: string
+  imageAlt?: string
 }
 
 export const projects: Project[] = [
@@ -26,11 +37,44 @@ export const projects: Project[] = [
   },
   {
     title: 'Harness',
-    desc: 'Lightweight AI agent framework that connects to any OpenAI-compatible chat model with built-in tools for reading, writing, editing files, and executing shell commands. Features streaming responses, markdown rendering, chain-of-thought reasoning, and real-time token tracking.',
-    tech: ['Python', 'OpenAI API', 'CLI'],
-    link: 'https://github.com/jaggerjack61/Harness.git',
-    imageSrc: 'images/projects/Harness.png',
-    imageAlt: 'Harness AI agent framework',
+    desc: 'Standalone AI coding agent, first written in Python and since rewritten in Rust as a roughly 6 MB build with no runtime dependency. Works with OpenAI-compatible hosted or local models, and pairs filesystem and shell tools with streaming responses and multi-step tool execution.',
+    tech: ['Rust', 'OpenAI-compatible API', 'Python (original)'],
+    link: 'https://github.com/jaggerjack61/RustHarness',
+    relatedLinks: [{ label: 'Original Python version', href: 'https://github.com/jaggerjack61/Harness' }],
+    imageSrc: 'images/projects/RustHarness.png',
+    imageAlt: 'Harness in a terminal finding, reading and editing a Rust config file, then running cargo test and summarising the change',
+  },
+  {
+    title: 'Ziva',
+    desc: 'AI worksite safety platform, co-built for the 2026 EconetAI Hackathon, where it took first place. Powered by Caimex, it turns plain-English safety rules into monitoring workflows, uses vision to flag violations, and includes Site Twins and ShiftMate.',
+    tech: ['Caimex', 'Computer vision'],
+    linkNote: 'Private repository',
+    imageSrc: 'images/projects/Ziva.png',
+    imageAlt: 'Ziva Site Twins demo: a 3D model of a synthetic underground drive with safety zones, beside a list of critical findings such as removed ground support and an unprotected open hole',
+  },
+  {
+    title: 'FirefoxAgent',
+    desc: 'Firefox extension for controlling the browser in natural language. Connects to a user-configured OpenAI-compatible model and carries out workflows across multiple tabs.',
+    tech: ['TypeScript', 'React', 'Firefox extension'],
+    link: 'https://github.com/jaggerjack61/FirefoxAgent',
+    imageSrc: 'images/projects/FirefoxAgent.jpg',
+    imageAlt: 'FirefoxAgent chat panel comparing pricing plans read from two open browser tabs',
+  },
+  {
+    title: 'OpenCode Mobile',
+    desc: 'MIT-licensed Android client for OpenCode Go. Streaming chat across multiple models, web search with citations, and attachments, secured with the Android Keystore and with no analytics.',
+    tech: ['Kotlin', 'Jetpack Compose', 'Android'],
+    link: 'https://github.com/jaggerjack61/OpenCodeMobile',
+    imageSrc: 'images/projects/OpenCodeMobile.png',
+    imageAlt: 'OpenCode Mobile chat screen with a streamed Kotlin answer, model picker and message box',
+  },
+  {
+    title: 'RustSSH',
+    desc: 'Native SSH client for Windows, macOS and Linux that brings a terminal, an SFTP file explorer and a remote editor together in one app.',
+    tech: ['Rust', 'iced', 'SSH', 'SFTP'],
+    link: 'https://github.com/jaggerjack61/RustSSHClient',
+    imageSrc: 'images/projects/RustSSH.png',
+    imageAlt: 'RustSSH window with a remote file explorer, a live terminal session and a file transfer queue',
   },
   {
     title: 'Laravel ERD',
@@ -94,7 +138,11 @@ export const orderedProjects = [...projects].sort(
   (a, b) => Number(b.title === 'Harness') - Number(a.title === 'Harness'),
 )
 export const categories: Record<string, string> = {
-  Harness: 'AI agent framework',
+  Harness: 'AI coding agent',
+  Ziva: 'AI worksite safety',
+  FirefoxAgent: 'Browser agent',
+  'OpenCode Mobile': 'Android application',
+  RustSSH: 'Desktop application',
   MacClipboard: 'macOS utility',
   AreYouStillThere: 'Observability',
   'Laravel ERD': 'Developer tooling',
@@ -133,7 +181,19 @@ export const awards = [
   { title: 'HIT Book Prize · Best Capstone Design', year: '2023' },
 ]
 
-export const certifications = [
+export type Certification = {
+  title: string
+  issuer: string
+  /** Badge image path. Leave out when there is none; a neutral icon is shown instead. */
+  badge?: string
+  /** Alt text when the image is an issuer logo rather than the credential's own badge. */
+  badgeAlt?: string
+  /** Month and year, as shown on the credential, e.g. 'Dec 2025'. */
+  issued?: string
+  expires?: string
+}
+
+export const certifications: Certification[] = [
   {
     title: 'LFS250: Kubernetes and Cloud Native Essentials',
     issuer: 'The Linux Foundation',
@@ -143,6 +203,13 @@ export const certifications = [
     title: 'AWS Solutions Architect Associate',
     issuer: 'AWS',
     badge: 'images/badges/aws-certified-solutions-architect-associate-saa-c03.png',
+  },
+  {
+    title: 'AWS Certified Cloud Practitioner',
+    issuer: 'AWS',
+    badge: 'images/badges/aws-certified-cloud-practitioner-clf-02.png',
+    issued: 'Dec 2025',
+    expires: 'Dec 2028',
   },
   {
     title: 'HashiCorp Terraform Associate',
@@ -163,6 +230,32 @@ export const certifications = [
     title: 'OCI Data Platform Foundations',
     issuer: 'Oracle',
     badge: 'images/badges/oracle-data-platform-foundations-associate.png',
+  },
+  {
+    title: 'OCI AI Foundations Associate',
+    issuer: 'Oracle',
+    badge: 'images/badges/oracle.png',
+    badgeAlt: 'Oracle logo',
+    issued: 'Oct 2025',
+  },
+  {
+    title: 'PHP Fundamentals',
+    issuer: 'Sololearn',
+    badge: 'images/badges/sololearn.jpg',
+    badgeAlt: 'Sololearn logo',
+    issued: 'Jul 2018',
+  },
+  {
+    title: 'Python Core',
+    issuer: 'Sololearn',
+    badge: 'images/badges/sololearn.jpg',
+    badgeAlt: 'Sololearn logo',
+    issued: 'Jul 2018',
+  },
+  {
+    title: 'Electronic Data Processing',
+    issuer: 'Higher Education Examinations Council',
+    issued: 'Dec 2012',
   },
 ]
 
